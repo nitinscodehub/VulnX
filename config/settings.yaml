@@ -1,0 +1,47 @@
+# VulnX Configuration
+# Author: Nitin Dhurve
+
+scanner:
+  threads: 10
+  timeout: 10
+  user_agent: "Mozilla/5.0 (X11; Linux x86_64) VulnX/1.0"
+  max_redirects: 5
+  verify_ssl: false
+
+modules:
+  xss:
+    enabled: true
+    payloads: "payloads/xss.txt"
+    test_all_params: true
+    
+  sqli:
+    enabled: true
+    payloads: "payloads/sqli.txt"
+    time_based_threshold: 5
+    
+  auth:
+    enabled: true
+    check_default_creds: true
+    check_session: true
+    
+  headers:
+    enabled: true
+    check_security_headers: true
+    check_info_disclosure: true
+    
+  discovery:
+    enabled: true
+    crawl_depth: 3
+    max_pages: 100
+    respect_robots: false
+
+reports:
+  format: html
+  path: "reports/"
+  include_evidence: true
+  include_remediation: true
+
+logging:
+  level: INFO
+  file: "logs/vulnx.log"
+  console: true
